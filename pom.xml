@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Coordonnées du projet -->
+  <groupId>com.example</groupId>
+  <artifactId>inventory-management</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>war</packaging>
+
+  <name>Inventory Management System</name>
+  <description>Application de gestion d'inventaire avec Jakarta EE, Hibernate et DAO générique</description>
+
+  <properties>
+    <!-- Version de Java cible -->
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <!-- Encodage des fichiers -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- ========================================== -->
+    <!-- Jakarta EE API - Le cœur de l'application  -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>jakarta.platform</groupId>
+      <artifactId>jakarta.jakartaee-api</artifactId>
+      <version>9.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- Jakarta Servlet API - Pour les contrôleurs -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>5.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- Jakarta JSP API - Pour les vues            -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp</groupId>
+      <artifactId>jakarta.servlet.jsp-api</artifactId>
+      <version>3.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- Jakarta JSTL - Pour les balises dynamiques -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp.jstl</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+      <version>2.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>2.0.0</version>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- Hibernate ORM - Pour la persistance        -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>6.0.0.Final</version>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- MySQL Driver - Pour la base de données     -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>mysql</groupId>
+      <artifactId>mysql-connector-java</artifactId>
+      <version>8.0.28</version>
+    </dependency>
+
+    <!-- ========================================== -->
+    <!-- H2 Database - Alternative pour les tests   -->
+    <!-- ========================================== -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.1.210</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>inventory-management</finalName>
+    <plugins>
+      <!-- Compiler plugin pour Java 11 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <source>11</source>
+          <target>11</target>
+        </configuration>
+      </plugin>
+
+      <!-- Tomcat plugin pour déployer et exécuter l'application -->
+      <plugin>
+        <groupId>org.apache.tomcat.maven</groupId>
+        <artifactId>tomcat7-maven-plugin</artifactId>
+        <version>2.2</version>
+        <configuration>
+          <port>8080</port>
+          <path>/inventory-management</path>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
